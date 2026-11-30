@@ -4,6 +4,73 @@
 A React Native app for browsing campus essentials, built with
 Expo, TypeScript, and Expo Router.
 
+Current milestone: **Assignment 2 - Interactive Home and Categories**.
+
+## Assignment 2 - Interactive Home and Categories
+
+### Features
+
+- Controlled search input using `useState`, `value`, and `onChangeText`.
+- Clear button appears whenever the input is nonempty.
+- Search preview appears only when the input contains non-whitespace text.
+- Four campus categories: Lecture Kit, Study Snacks, Water & Bottles, and Hostel Basics.
+- Typed local category data and a reusable `CategoryCard` component.
+- Two-column grid rendered with `map`, stable ID keys, and Flexbox wrapping.
+- Accessible category buttons display an alert with the selected category's name.
+- A1 header, location, safe-area layout, scrolling, and Home/Explore tabs retained.
+
+Search displays a preview only; it does not filter the categories. Category
+navigation and product listings are reserved for later milestones.
+
+### Files and TypeScript model
+
+```text
+src/
+  app/index.tsx                 # Home, search state, grid, and alert callback
+  components/CategoryCard.tsx   # Reusable image/name card with typed props
+  data/categories.ts           # Category type and four sample categories
+```
+
+```ts
+type Category = {
+  id: string;
+  name: string;
+  image: string;
+};
+```
+
+The data array uses `Category[]`. Each card receives a `category: Category`
+and an `onPress: (category: Category) => void` callback. Home supplies the
+callback, and the card calls it with the selected category when tapped.
+
+### Manual test checklist
+
+- Type `notebooks`: the Clear button and search preview appear.
+- Tap Clear: input, preview, and Clear button reset.
+- Enter only spaces: Clear is visible, but the preview is hidden.
+- Four category cards display images and names in two columns.
+- Each card opens an alert with its own category name on Android/iOS.
+- Typing in search does not filter or hide the categories.
+- Home/Explore tabs, header, location, and scrolling continue to work.
+
+### Screenshots
+
+![A2 category grid](docs/screenshots/a2-categories.jpeg)
+
+![A2 search preview](docs/screenshots/a2-search.jpeg)
+
+### Demo
+
+[Watch the Assignment 2 demo](docs/demos/demo2.mp4)
+
+### Change summary
+
+Extended A1 with controlled search, conditional preview and clear controls,
+typed category data, reusable cards, and category-specific alerts.
+TypeScript and ESLint checks pass for A2.
+
+Milestone tag: `assignment-2`.
+
 ## Assignment 1 — Static Home Screen
 
 ### Features
@@ -61,3 +128,5 @@ Both checks pass for this milestone.
 Replaced the starter Home screen with the CampusStore layout.
 Configured ESLint, corrected the starter web-tab ref type, and
 documented an intentional hydration-related lint exception.
+
+Milestone tag: `assignment-1`.
