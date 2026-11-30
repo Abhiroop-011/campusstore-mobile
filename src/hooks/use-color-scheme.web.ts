@@ -8,6 +8,8 @@ export function useColorScheme() {
   const [hasHydrated, setHasHydrated] = useState(false);
 
   useEffect(() => {
+    // Keep the first browser render consistent with server-rendered HTML.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Intentional hydration update.
     setHasHydrated(true);
   }, []);
 
